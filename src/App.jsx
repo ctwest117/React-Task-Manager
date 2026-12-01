@@ -5,11 +5,13 @@ import { DarkContext } from "./context/DarkContext";
 
 export default function App() {
   const [isDark, setIsDark] = React.useState(false);
+  const toggleDark = () => setIsDark(!isDark);
   return (
-    <DarkContext value={{ isDark, setIsDark }}>
-      <main className="min-h-screen p-8 bg-[#444]">
+    <DarkContext value={{ isDark, toggleDark }}>
+      <main
+        className={`min-h-screen p-8 ${isDark ? "bg-slate-800" : "bg-slate-200"}`}
+      >
         <NavBar />
-        <h1 className="text-2xl font-semibold">React + Vite</h1>
         <Outlet />
       </main>
     </DarkContext>

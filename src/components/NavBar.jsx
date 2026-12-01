@@ -1,5 +1,9 @@
 import { NavLink } from "react-router";
+import { useContext } from "react";
+import { Dark } from "../context/DarkContext";
+
 export function NavBar() {
+  const { isDark, toggleDark } = useContext(Dark);
   const navLinkClass = ({ isActive }) =>
     `rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
       isActive
@@ -26,6 +30,7 @@ export function NavBar() {
           </NavLink>
         </li>
       </ul>
+      <button onClick={toggleDark}>{isDark ? "light" : "dark"}</button>
     </nav>
   );
 }
