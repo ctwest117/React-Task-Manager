@@ -1,6 +1,7 @@
 import { NavLink } from "react-router";
 import { useContext } from "react";
 import { Dark } from "../context/DarkContext";
+import { hover } from "@testing-library/user-event/dist/cjs/convenience/hover.js";
 
 export function NavBar() {
   const { isDark, toggleDark } = useContext(Dark);
@@ -8,10 +9,10 @@ export function NavBar() {
     `rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
       isActive
         ? "bg-amber-400 text-slate-900"
-        : "text-slate-300 hover:bg-slate-700 hover:text-amber-400"
+        : `${isDark ? "text-slate-300" : "text-slate-800"}  hover:bg-slate-700 hover:text-amber-400`
     }`;
   return (
-    <nav className="flex justify-between">
+    <nav className={`flex justify-between `}>
       <div>TaskManager</div>
       <ul className="flex">
         <li>
@@ -30,7 +31,17 @@ export function NavBar() {
           </NavLink>
         </li>
       </ul>
-      <button onClick={toggleDark}>{isDark ? "light" : "dark"}</button>
+      <button className="group" onClick={toggleDark}>
+        <span
+          className={`hover:text-shadow-3xl /* ${
+            isDark
+              ? "group-hover:[text-shadow:0_0_8px_#fef3c7]"
+              : "group-hover:[text-shadow:0_0_8px_#000]"
+          } */`}
+        >
+          {isDark ? "☀️" : "🌙"}
+        </span>
+      </button>
     </nav>
   );
 }
