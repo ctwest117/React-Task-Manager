@@ -2,7 +2,9 @@ export const taskReducer = (state, action) => {
   const { type, payload } = action;
   switch (type) {
     case "add_task":
-      return [...state, payload];
+      return state.some((t) => t.id === payload.id)
+        ? state
+        : [...state, payload];
     case "remove_task":
       return state.filter((task) => task.id !== payload);
     case "edit_task":
