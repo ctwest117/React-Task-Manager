@@ -3,6 +3,8 @@ import { NavBar } from "./components/NavBar";
 import React from "react";
 import { DarkContext } from "./context/DarkContext";
 import { save } from "./effects/saveState";
+import { taskReducer } from "./reducer";
+import { TasksContext } from "./context/TasksContext";
 
 const dk = "DARKTHEME_KEY";
 const tk = "TASK_KEYS";
@@ -12,22 +14,38 @@ export default function App() {
     const data = localStorage.getItem(dk);
     if (!data) return false;
     try {
-      return JSON.stringify(data);
+      return JSON.parse(data);
     } catch {
       return false;
     }
   });
 
+  const [tasks, dispatch] = React.useReducer(taskReducer, [], () => {
+    const data = localStorage.getItem(tk);
+    if (!data) return [];
+    try {
+      const parsed = JSON.parse(data);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
+
+  save(tk, tasks);
   save(dk, isDark);
+
   const toggleDark = () => setIsDark(!isDark);
+
   return (
     <DarkContext value={{ isDark, toggleDark }}>
-      <main
-        className={`min-h-screen p-8 ${isDark ? "bg-slate-800 text-amber-50" : "bg-slate-200 text-slate-950"}`}
-      >
-        <NavBar />
-        <Outlet />
-      </main>
+      <TasksContext value={{ tasks, dispatch }}>
+        <main
+          className={`min-h-screen p-8 ${isDark ? "bg-slate-800 text-amber-50" : "bg-slate-200 text-slate-950"}`}
+        >
+          <NavBar />
+          <Outlet />
+        </main>
+      </TasksContext>
     </DarkContext>
   );
 }
