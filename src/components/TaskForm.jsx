@@ -1,6 +1,7 @@
 import React from "react";
 import { Tasks } from "../context/TasksContext";
 import { Dark } from "../context/DarkContext";
+import { TagsList } from "./TagsList";
 const initTask = {
   id: 0,
   isDone: false,
@@ -9,17 +10,22 @@ const initTask = {
   dueTime: "",
   title: "",
   priority: "",
-  tags: "",
+  tag: "",
+  tags: [],
   notes: "",
 };
 
-const formattedTime = () => new Date();
+const time = () => new Date();
+
 export function TaskForm() {
   const [newTask, setNewTask] = React.useState({ ...initTask });
   const { tasks, dispatch } = React.useContext(Tasks);
   const { isDark } = React.useContext(Dark);
   const handleChange = (key, value) => {
     setNewTask((prev) => ({ ...prev, [key]: value }));
+  };
+  const handleDel = (tag) => {
+    handleChange("tags", [...newTask.tags.filter((t) => t !== tag)]);
   };
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -32,15 +38,15 @@ export function TaskForm() {
         dueDate: newTask.dueTime
           ? new Date(`${newTask.dueDate}T${newTask.dueTime}`).toISOString()
           : new Date(newTask.dueDate).toISOString(),
-        tags: newTask.tags.split(",").map((t) => t.trim()),
+        tags: [...newTask.tags],
         id: crypto.randomUUID(),
-        createdDate: formattedTime(),
+        createdDate: time(),
         inDone: false,
       },
     });
     setNewTask({ ...initTask });
   };
-  window.time = formattedTime;
+  window.time = time;
   return (
     <form
       className="w-[50%] flex flex-col gap-3 text-slate-950"
@@ -53,62 +59,85 @@ export function TaskForm() {
       <input
         value={newTask.title}
         id="title"
+        placeholder="Buy groceries"
         className="bg-slate-100 rounded py-1 px-2"
         type="text"
         onChange={(e) => handleChange("title", e.target.value)}
         required
       />
-      <label htmlFor="dueDate" className={isDark ? "text-slate-200" : ""}>
+      <label htmlFor="dueDateTime" className={isDark ? "text-slate-200" : ""}>
         Due Date
       </label>
-      <input
-        value={newTask.dueDate}
-        id="dueDate"
-        className="bg-slate-100 rounded py-1 px-2"
-        type="date"
-        onChange={(e) => handleChange("dueDate", e.target.value)}
-        required
-      />
-      <input
-        value={newTask.dueTime}
-        id="dueTime"
-        type="time"
-        className="bg-slate-100 rounded py-1 px-2"
-        onChange={(e) => handleChange("dueTime", e.target.value)}
-      />
+      <div id="dueDateTime" className="w-full flex gap-1">
+        <input
+          value={newTask.dueDate}
+          id="dueDate"
+          className="bg-slate-100 rounded py-1 px-2 grow"
+          type="date"
+          onChange={(e) => handleChange("dueDate", e.target.value)}
+          required
+        />
+        <input
+          value={newTask.dueTime}
+          id="dueTime"
+          type="time"
+          className="bg-slate-100 rounded py-1 px-2 grow"
+          onChange={(e) => handleChange("dueTime", e.target.value)}
+        />
+      </div>
       <label htmlFor="priority" className={isDark ? "text-slate-200" : ""}>
         Priority
       </label>
       <input
         value={newTask.priority}
         id="priority"
+        placeholder="High, medium, or low"
         className="bg-slate-100 rounded py-1 px-2"
         type="text"
         onChange={(e) => handleChange("priority", e.target.value)}
         required
       />
-      <label htmlFor="tags" className={isDark ? "text-slate-200" : ""}>
-        Tags --- separate them by a comma
+      <label htmlFor="tag" className={isDark ? "text-slate-200" : ""}>
+        Tags
       </label>
-      <input
-        value={newTask.tags}
-        id="tags"
-        className="bg-slate-100 rounded py-1 px-2"
-        type="text"
-        onChange={(e) => handleChange("tags", e.target.value)}
-      />
+      <div className="flex gap-2">
+        <input
+          value={newTask.tag}
+          id="tag"
+          placeholder="errands, home"
+          className="bg-slate-100 rounded py-1 px-2"
+          type="text"
+          onChange={(e) => handleChange("tag", e.target.value)}
+        />
+        <button
+          type="button"
+          className="rounded p-1 bg-amber-50"
+          onClick={() => {
+            if (newTask.tags.some((t) => t === newTask.tag) || !newTask.tag)
+              return;
+            handleChange("tags", [...newTask.tags, newTask.tag]);
+            handleChange("tag", "");
+          }}
+        >
+          add tag+
+        </button>
+        <TagsList tags={newTask.tags} handleDel={handleDel} />
+      </div>
       <label htmlFor="notes" className={isDark ? "text-slate-200" : ""}>
         Notes (Not Required)
       </label>
       <input
         value={newTask.notes}
         id="notes"
+        placeholder="Pick up milk and eggs"
         className="bg-slate-100 rounded py-1 px-2"
         type="text"
         onChange={(e) => handleChange("notes", e.target.value)}
       />
       <button type="submit">Submit</button>
-      <button onClick={() => console.log(newTask, tasks)}>get time</button>
+      <button type="button" onClick={() => console.log(newTask, tasks)}>
+        get time
+      </button>
     </form>
   );
 }
