@@ -1,6 +1,6 @@
-import { changeTitle } from "../effects/changeTitle";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export function HomePage() {
-  changeTitle("Home");
+  usePageTitle("Home");
   return <div>Home</div>;
 }

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-export const changeTitle = (title) => {
+export const usePageTitle = (title) => {
   useEffect(() => {
     document.title = title;
   }, []);

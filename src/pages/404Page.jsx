@@ -1,5 +1,5 @@
-import { changeTitle } from "../effects/changeTitle";
+import { usePageTitle } from "../hooks/usePageTitle";
 export function Page404() {
-  changeTitle("Not Found");
+  usePageTitle("Not Found");
   return <div>404</div>;
 }

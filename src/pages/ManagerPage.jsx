@@ -1,11 +1,11 @@
 import { useContext } from "react";
-import { changeTitle } from "../effects/changeTitle";
+import { usePageTitle } from "../hooks/usePageTitle";
 import { Tasks } from "../context/TasksContext";
 import { TaskForm } from "../components/TaskForm";
 
 export function ManagerPage() {
   const { tasks } = useContext(Tasks);
-  changeTitle("TaskManager");
+  usePageTitle("TaskManager");
   return (
     <>
       <div>Manager</div>

@@ -1,8 +1,8 @@
 import { useParams } from "react-router";
-import { changeTitle } from "../effects/changeTitle";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 export function TaskPage() {
   // const {task} = useParams
-  changeTitle("task");
+  usePageTitle("task");
   return <div>Task</div>;
 }

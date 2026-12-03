@@ -1,8 +1,8 @@
-﻿import { Outlet } from "react-router";
+import { Outlet } from "react-router";
 import { NavBar } from "./components/NavBar";
 import React from "react";
 import { DarkContext } from "./context/DarkContext";
-import { save } from "./effects/saveState";
+import { useLocalStorage } from "./hooks/useLocalStorage";
 import { taskReducer } from "./reducer";
 import { TasksContext } from "./context/TasksContext";
 
@@ -31,8 +31,8 @@ export default function App() {
     }
   });
 
-  save(tk, tasks);
-  save(dk, isDark);
+  useLocalStorage(tk, tasks);
+  useLocalStorage(dk, isDark);
 
   const toggleDark = () => setIsDark(!isDark);
 

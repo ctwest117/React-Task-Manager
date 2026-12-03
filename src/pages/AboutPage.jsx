@@ -1,5 +1,5 @@
-import { changeTitle } from "../effects/changeTitle";
+import { usePageTitle } from "../hooks/usePageTitle";
 export function AboutPage() {
-  changeTitle("About");
+  usePageTitle("About");
   return <div>About</div>;
 }
