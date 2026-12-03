@@ -40,10 +40,14 @@ export default function App() {
     <DarkContext value={{ isDark, toggleDark }}>
       <TasksContext value={{ tasks, dispatch }}>
         <main
-          className={`min-h-screen p-8 ${isDark ? "bg-slate-800 text-amber-50" : "bg-slate-200 text-slate-950"}`}
+          className={`flex flex-col gap-3 h-dvh p-8 ${isDark ? "bg-slate-800 text-amber-50" : "bg-slate-200 text-slate-950"}`}
         >
-          <NavBar />
-          <Outlet />
+          <div className="shrink-0">
+            <NavBar />
+          </div>
+          <div className="flex-1 min-h-0">
+            <Outlet />
+          </div>
         </main>
       </TasksContext>
     </DarkContext>

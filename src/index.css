@@ -1,1 +1,45 @@
 ﻿@import "tailwindcss";
+/* 
+.priority-slider {
+  appearance: none;
+  width: 48px;
+  height: 48px;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  background: transparent;
+  cursor: pointer;
+}
+
+.priority-slider::-webkit-slider-runnable-track {
+  width: 24px;
+  border-radius: 8px;
+  background: #cbd5e1;
+}
+
+.priority-slider::-moz-range-track {
+  width: 24px;
+  height: 100%;
+  border-radius: 8px;
+  background: #cbd5e1;
+}
+
+.priority-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 14px;
+  border-radius: 5px;
+  background: #f59e0b;
+}
+
+.priority-slider::-moz-range-thumb {
+  width: 24px;
+  height: 14px;
+  border: 0;
+  border-radius: 5px;
+  background: #f59e0b;
+}
+
+.priority-slider:focus-visible {
+  outline: 2px solid #b45309;
+  outline-offset: 3px;
+} */

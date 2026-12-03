@@ -12,7 +12,7 @@ export function NavBar() {
         : `${isDark ? "text-slate-300" : "text-slate-800"}  hover:bg-slate-700 hover:text-amber-400`
     }`;
   return (
-    <nav className={`flex justify-between `}>
+    <nav className={`w-full flex  justify-between`}>
       <div>TaskManager</div>
       <ul className="flex">
         <li>

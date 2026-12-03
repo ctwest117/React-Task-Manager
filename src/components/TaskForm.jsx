@@ -9,12 +9,28 @@ const initTask = {
   dueDate: "",
   dueTime: "",
   title: "",
-  priority: "",
+  priority: 1,
   tag: "",
   tags: [],
   notes: "",
 };
 
+const priorityLevel = (num) => {
+  switch (Number(num)) {
+    case 1:
+      return "very low";
+    case 2:
+      return "low";
+    case 3:
+      return "medium";
+    case 4:
+      return "high";
+    case 5:
+      return "very high";
+    default:
+      return "medium";
+  }
+};
 const time = () => new Date();
 
 export function TaskForm() {
@@ -33,7 +49,7 @@ export function TaskForm() {
       type: "add_task",
       payload: {
         title: newTask.title,
-        priority: newTask.priority,
+        priority: priorityLevel(newTask.priority),
         notes: newTask.notes,
         dueDate: newTask.dueTime
           ? new Date(`${newTask.dueDate}T${newTask.dueTime}`).toISOString()
@@ -86,14 +102,17 @@ export function TaskForm() {
         />
       </div>
       <label htmlFor="priority" className={isDark ? "text-slate-200" : ""}>
-        Priority
+        Priority: <span>{priorityLevel(newTask.priority)}</span>
       </label>
       <input
         value={newTask.priority}
         id="priority"
         placeholder="High, medium, or low"
-        className="bg-slate-100 rounded py-1 px-2"
-        type="text"
+        className=" bg-slate-100 rounded py-1 px-2"
+        type="range"
+        min={1}
+        max={5}
+        step={1}
         onChange={(e) => handleChange("priority", e.target.value)}
         required
       />
@@ -111,7 +130,7 @@ export function TaskForm() {
         />
         <button
           type="button"
-          className="rounded p-1 bg-amber-50"
+          className="rounded p-1 bg-amber-50 priority-slider"
           onClick={() => {
             if (newTask.tags.some((t) => t === newTask.tag) || !newTask.tag)
               return;
@@ -121,8 +140,8 @@ export function TaskForm() {
         >
           add tag+
         </button>
-        <TagsList tags={newTask.tags} handleDel={handleDel} />
       </div>
+      <TagsList tags={newTask.tags} handleDel={handleDel} />
       <label htmlFor="notes" className={isDark ? "text-slate-200" : ""}>
         Notes (Not Required)
       </label>
