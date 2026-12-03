@@ -2,6 +2,7 @@ import React from "react";
 import { Tasks } from "../context/TasksContext";
 import { Dark } from "../context/DarkContext";
 import { TagsList } from "./TagsList";
+
 const initTask = {
   id: 0,
   isDone: false,
@@ -15,26 +16,32 @@ const initTask = {
   notes: "",
 };
 
-const priorityLevel = (num) => {
-  switch (Number(num)) {
-    case 1:
+const priorityLevel = (prior) => {
+  switch (prior) {
+    case "1":
       return "very low";
-    case 2:
+    case "2":
       return "low";
-    case 3:
+    case "3":
       return "medium";
-    case 4:
+    case "4":
       return "high";
-    case 5:
+    case "5":
       return "very high";
     default:
-      return "medium";
+      return;
   }
 };
 const time = () => new Date();
 
-export function TaskForm() {
-  const [newTask, setNewTask] = React.useState({ ...initTask });
+export function TaskForm({ editedTask }) {
+  const [newTask, setNewTask] = React.useState(() => {
+    if (editedTask) {
+      const dueArr = editedTask.dueDate.split(/[TZ]/);
+      return { ...editedTask, dueDate: dueArr[0], dueTime: dueArr[1] ?? "" };
+    }
+    return { ...initTask };
+  });
   const { tasks, dispatch } = React.useContext(Tasks);
   const { isDark } = React.useContext(Dark);
   const handleChange = (key, value) => {
@@ -46,21 +53,21 @@ export function TaskForm() {
   const handleSubmit = (e) => {
     e.preventDefault();
     dispatch({
-      type: "add_task",
+      type: editedTask ? "edit_task" : "add_task",
       payload: {
         title: newTask.title,
-        priority: priorityLevel(newTask.priority),
+        priority: newTask.priority,
         notes: newTask.notes,
         dueDate: newTask.dueTime
           ? new Date(`${newTask.dueDate}T${newTask.dueTime}`).toISOString()
           : new Date(newTask.dueDate).toISOString(),
         tags: [...newTask.tags],
-        id: crypto.randomUUID(),
-        createdDate: time(),
-        inDone: false,
+        id: editedTask ? editedTask.id : crypto.randomUUID(),
+        createdDate: editedTask ? editedTask.createdDate : time(),
+        inDone: editedTask ? editedTask.isDone : newTask.isDone,
       },
     });
-    setNewTask({ ...initTask });
+    if (!editedTask) setNewTask({ ...initTask });
   };
   window.time = time;
   return (
