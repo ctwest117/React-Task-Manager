@@ -40,7 +40,7 @@ export default function App() {
     <DarkContext value={{ isDark, toggleDark }}>
       <TasksContext value={{ tasks, dispatch }}>
         <main
-          className={`flex flex-col gap-3 h-dvh p-8 ${isDark ? "bg-slate-800 text-amber-50" : "bg-slate-200 text-slate-950"}`}
+          className={`flex flex-col gap-3 h-dvh p-8 ${isDark ? "bg-graphite text-mist-blue" : "bg-oat-cream text-coffee-blue"}`}
         >
           <div className="shrink-0">
             <NavBar />

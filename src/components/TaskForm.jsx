@@ -2,6 +2,7 @@ import React from "react";
 import { Tasks } from "../context/TasksContext";
 import { Dark } from "../context/DarkContext";
 import { TagsList } from "./TagsList";
+import { useNavigate } from "react-router";
 
 const initTask = {
   id: 0,
@@ -19,15 +20,15 @@ const initTask = {
 const priorityLevel = (prior) => {
   switch (prior) {
     case "1":
-      return "very low";
+      return "What am I doing again?";
     case "2":
-      return "low";
+      return "Ehh... I'll do it tomorrow";
     case "3":
-      return "medium";
+      return "Okay this is important";
     case "4":
-      return "high";
+      return "Do or die";
     case "5":
-      return "very high";
+      return "Fate of the Universe rests on my success";
     default:
       return;
   }
@@ -35,10 +36,16 @@ const priorityLevel = (prior) => {
 const time = () => new Date();
 
 export function TaskForm({ editedTask }) {
+  const navigate = useNavigate();
   const [newTask, setNewTask] = React.useState(() => {
     if (editedTask) {
       const dueArr = editedTask.dueDate.split(/[TZ]/);
-      return { ...editedTask, dueDate: dueArr[0], dueTime: dueArr[1] ?? "" };
+      return {
+        ...initTask,
+        ...editedTask,
+        dueDate: dueArr[0],
+        dueTime: dueArr[1],
+      };
     }
     return { ...initTask };
   });
@@ -68,6 +75,7 @@ export function TaskForm({ editedTask }) {
       },
     });
     if (!editedTask) setNewTask({ ...initTask });
+    else navigate(-1);
   };
   window.time = time;
   return (
@@ -75,8 +83,8 @@ export function TaskForm({ editedTask }) {
       className="w-[50%] flex flex-col gap-3 text-slate-950"
       onSubmit={handleSubmit}
     >
-      <h1 className={isDark ? "text-slate-200" : ""}>New Task</h1>
-      <label htmlFor="title" className={isDark ? "text-slate-200" : ""}>
+      <h1 className={isDark ? "text-mist-blue" : "text-coffee-blue"}>New Task</h1>
+      <label htmlFor="title" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
         Task Name
       </label>
       <input
@@ -88,7 +96,7 @@ export function TaskForm({ editedTask }) {
         onChange={(e) => handleChange("title", e.target.value)}
         required
       />
-      <label htmlFor="dueDateTime" className={isDark ? "text-slate-200" : ""}>
+      <label htmlFor="dueDateTime" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
         Due Date
       </label>
       <div id="dueDateTime" className="w-full flex gap-1">
@@ -108,7 +116,7 @@ export function TaskForm({ editedTask }) {
           onChange={(e) => handleChange("dueTime", e.target.value)}
         />
       </div>
-      <label htmlFor="priority" className={isDark ? "text-slate-200" : ""}>
+      <label htmlFor="priority" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
         Priority: <span>{priorityLevel(newTask.priority)}</span>
       </label>
       <input
@@ -123,7 +131,7 @@ export function TaskForm({ editedTask }) {
         onChange={(e) => handleChange("priority", e.target.value)}
         required
       />
-      <label htmlFor="tag" className={isDark ? "text-slate-200" : ""}>
+      <label htmlFor="tag" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
         Tags
       </label>
       <div className="flex gap-2">
@@ -137,7 +145,7 @@ export function TaskForm({ editedTask }) {
         />
         <button
           type="button"
-          className="rounded p-1 bg-amber-50 priority-slider"
+          className={`rounded p-1 text-graphite priority-slider ${isDark ? "bg-coral-pink" : "bg-tangerine"}`}
           onClick={() => {
             if (newTask.tags.some((t) => t === newTask.tag) || !newTask.tag)
               return;
@@ -149,7 +157,7 @@ export function TaskForm({ editedTask }) {
         </button>
       </div>
       <TagsList tags={newTask.tags} handleDel={handleDel} />
-      <label htmlFor="notes" className={isDark ? "text-slate-200" : ""}>
+      <label htmlFor="notes" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
         Notes (Not Required)
       </label>
       <input
