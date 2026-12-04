@@ -11,7 +11,7 @@ const initTask = {
   dueDate: "",
   dueTime: "",
   title: "",
-  priority: 1,
+  priority: 3,
   tag: "",
   tags: [],
   notes: "",
@@ -20,15 +20,15 @@ const initTask = {
 const priorityLevel = (prior) => {
   switch (prior) {
     case "1":
-      return "What am I doing again?";
+      return "very low";
     case "2":
-      return "Ehh... I'll do it tomorrow";
+      return "low";
     case "3":
-      return "Okay this is important";
+      return "medium";
     case "4":
-      return "Do or die";
+      return "high";
     case "5":
-      return "Fate of the Universe rests on my success";
+      return "very high";
     default:
       return;
   }
@@ -74,8 +74,7 @@ export function TaskForm({ editedTask }) {
         inDone: editedTask ? editedTask.isDone : newTask.isDone,
       },
     });
-    if (!editedTask) setNewTask({ ...initTask });
-    else navigate(-1);
+    navigate(-1);
   };
   window.time = time;
   return (
@@ -114,7 +113,6 @@ export function TaskForm({ editedTask }) {
           className="bg-slate-100 rounded py-1 px-2 grow"
           type="date"
           onChange={(e) => handleChange("dueDate", e.target.value)}
-          required
         />
         <input
           value={newTask.dueTime}
@@ -186,9 +184,6 @@ export function TaskForm({ editedTask }) {
         onChange={(e) => handleChange("notes", e.target.value)}
       />
       <button type="submit">Submit</button>
-      <button type="button" onClick={() => console.log(newTask, tasks)}>
-        get time
-      </button>
     </form>
   );
 }

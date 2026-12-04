@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+﻿import { Outlet } from "react-router";
 import { NavBar } from "./components/NavBar";
 import React from "react";
 import { DarkContext } from "./context/DarkContext";

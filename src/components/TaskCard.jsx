@@ -3,7 +3,7 @@ import { Dark } from "../context/DarkContext";
 import { Link } from "react-router";
 import { TagsList } from "./TagsList";
 import { Tasks } from "../context/TasksContext";
-import { type } from "@testing-library/user-event/dist/cjs/utility/type.js";
+import { useFormatRemTime } from "../hooks/useFormatRemTime";
 
 const tagColor = (num) => {
   switch (num) {
@@ -22,17 +22,21 @@ const tagColor = (num) => {
   }
 };
 
+const remTime = (startLine, finishLine) =>
+  new Date(finishLine).getTime() - new Date(startLine).getTime();
+
 export function TaskCard({ task }) {
   const { isDark } = useContext(Dark);
   const { dispatch } = useContext(Tasks);
   const background = isDark ? "bg-graphite" : "bg-oat-cream";
-  const accent = isDark ? "bg-coral-pink" : "bg-tangerine";
-  const accentColors = `${accent} text-graphite`;
+  const accentColors = `${isDark ? "bg-coral-pink" : "bg-tangerine"} text-graphite`;
   const { id, title, priority, dueDate, createdDate, tags, notes, isDone } =
     task;
 
   return (
-    <li className={`${background} h-fit flex gap-3 rounded-2xl p-3`}>
+    <li
+      className={`${background} max-w-[50%] h-fit flex gap-3 rounded-2xl p-3`}
+    >
       <div
         id="tag"
         className={`${tagColor(Number(priority))} shrink-0 self-stretch w-20 rounded-l-3xl`}
@@ -41,12 +45,14 @@ export function TaskCard({ task }) {
       </div>
       <div id="content" className=" flex grow gap-3 flex-col">
         <div className={`flex justify-between gap-3 ${background}`}>
-          <div className=" flex">
-            <p>{dueDate}</p>
-            <p>hi</p>
+          <div className=" flex gap-1">
+            <p>Created: {new Date(createdDate).toLocaleDateString()}</p>
+            <p>Due: {new Date(dueDate).toLocaleDateString()}</p>
           </div>
           <div className=" flex gap-3">
-            <Link to={`/tasks/${id}`}>Edit</Link>
+            <button type="button">
+              <Link to={`/tasks/${id}`}>Edit</Link>
+            </button>
             <button
               className={accentColors}
               onClick={() => dispatch({ type: "remove_task", payload: id })}
@@ -68,6 +74,7 @@ export function TaskCard({ task }) {
         </div>
         <div className={`flex flex-col grow ${background} rounded-br-3xl`}>
           <h1>{title}</h1>
+          <span>{useFormatRemTime(remTime(Date.now(), dueDate))}</span>
           <ul>
             <TagsList tags={tags} />
           </ul>
