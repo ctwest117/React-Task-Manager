@@ -80,11 +80,16 @@ export function TaskForm({ editedTask }) {
   window.time = time;
   return (
     <form
-      className="w-[50%] flex flex-col gap-3 text-slate-950"
+      className="flex flex-col gap-3 text-slate-950"
       onSubmit={handleSubmit}
     >
-      <h1 className={isDark ? "text-mist-blue" : "text-coffee-blue"}>New Task</h1>
-      <label htmlFor="title" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
+      <h1 className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
+        New Task
+      </h1>
+      <label
+        htmlFor="title"
+        className={isDark ? "text-mist-blue" : "text-coffee-blue"}
+      >
         Task Name
       </label>
       <input
@@ -96,7 +101,10 @@ export function TaskForm({ editedTask }) {
         onChange={(e) => handleChange("title", e.target.value)}
         required
       />
-      <label htmlFor="dueDateTime" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
+      <label
+        htmlFor="dueDateTime"
+        className={isDark ? "text-mist-blue" : "text-coffee-blue"}
+      >
         Due Date
       </label>
       <div id="dueDateTime" className="w-full flex gap-1">
@@ -116,7 +124,10 @@ export function TaskForm({ editedTask }) {
           onChange={(e) => handleChange("dueTime", e.target.value)}
         />
       </div>
-      <label htmlFor="priority" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
+      <label
+        htmlFor="priority"
+        className={isDark ? "text-mist-blue" : "text-coffee-blue"}
+      >
         Priority: <span>{priorityLevel(newTask.priority)}</span>
       </label>
       <input
@@ -131,7 +142,10 @@ export function TaskForm({ editedTask }) {
         onChange={(e) => handleChange("priority", e.target.value)}
         required
       />
-      <label htmlFor="tag" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
+      <label
+        htmlFor="tag"
+        className={isDark ? "text-mist-blue" : "text-coffee-blue"}
+      >
         Tags
       </label>
       <div className="flex gap-2">
@@ -157,7 +171,10 @@ export function TaskForm({ editedTask }) {
         </button>
       </div>
       <TagsList tags={newTask.tags} handleDel={handleDel} />
-      <label htmlFor="notes" className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
+      <label
+        htmlFor="notes"
+        className={isDark ? "text-mist-blue" : "text-coffee-blue"}
+      >
         Notes (Not Required)
       </label>
       <input

@@ -4,9 +4,13 @@
   --color-graphite: #222526;
   --color-mist-blue: #ccdcef;
   --color-coral-pink: #ff6574;
+  --color-coral-pink-hover: #ff7e8b;
+  --color-coral-pink-pressed: #f05062;
   --color-oat-cream: #e9e5d6;
   --color-coffee-blue: #2589d8;
   --color-tangerine: #ff783d;
+  --color-tangerine-hover: #ff905e;
+  --color-tangerine-pressed: #ed652b;
 }
 
 /* 
