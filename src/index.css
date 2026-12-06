@@ -1,6 +1,15 @@
 ﻿@import "tailwindcss";
 
+@font-face {
+  font-family: "Caveat";
+  src: url("./assets/fonts/caveat/Caveat-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 @theme {
+  --font-caveat: "Caveat", cursive;
   --color-graphite: #222526;
   --color-mist-blue: #ccdcef;
   --color-coral-pink: #ff6574;

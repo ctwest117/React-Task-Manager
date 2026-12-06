@@ -18,9 +18,17 @@ const tagColor = (num) => {
     case 5:
       return "bg-red-600";
     default:
-      return "bg-black";
+      return "bg-white";
   }
 };
+
+function taskTilt(id) {
+  let hash = 0;
+  for (const char of String(id)) {
+    hash = (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0;
+  }
+  return `${(hash % 9) - 4}deg`;
+}
 
 const remTime = (startLine, finishLine) =>
   new Date(finishLine).getTime() - new Date(startLine).getTime();
@@ -35,51 +43,45 @@ export function TaskCard({ task }) {
 
   return (
     <li
-      className={`${background} max-w-[50%] h-fit flex gap-3 rounded-2xl p-3`}
+      style={{ "--tilt": taskTilt(id) }}
+      onAnimationStart={() => console.log("test")}
+      className={` aspect-square max-w-fit flex flex-col gap-2  p-3 text-black cursor-pointer rotate-(--tilt) hover:rotate-0 transition-transform hover:scale-110 relative shadow shadow-black
+      before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:bg-linear-to-b before:to-white/20 before:from-black/20  ${tagColor(Number(priority))}`}
     >
-      <div
-        id="tag"
-        className={`${tagColor(Number(priority))} shrink-0 self-stretch w-20 rounded-l-3xl`}
-      >
-        {priority}
+      <div className=" flex gap-1">
+        <p>Created: {new Date(createdDate).toLocaleDateString()}</p>
+        <p>Due: {new Date(dueDate).toLocaleDateString()}</p>
       </div>
-      <div id="content" className=" flex grow gap-3 flex-col">
-        <div className={`flex justify-between gap-3 ${background}`}>
-          <div className=" flex gap-1">
-            <p>Created: {new Date(createdDate).toLocaleDateString()}</p>
-            <p>Due: {new Date(dueDate).toLocaleDateString()}</p>
-          </div>
-          <div className=" flex gap-3">
-            <button type="button">
-              <Link to={`/tasks/${id}`}>Edit</Link>
-            </button>
-            <button
-              className={accentColors}
-              onClick={() => dispatch({ type: "remove_task", payload: id })}
-            >
-              Delete
-            </button>
-            <button
-              className={accentColors}
-              onClick={() =>
-                dispatch({
-                  type: "edit_task",
-                  payload: { ...task, isDone: !isDone },
-                })
-              }
-            >
-              {isDone ? "Completed" : "not done"}
-            </button>
-          </div>
-        </div>
-        <div className={`flex flex-col grow ${background} rounded-br-3xl`}>
-          <h1>{title}</h1>
-          <span>{useFormatRemTime(remTime(Date.now(), dueDate))}</span>
-          <ul>
-            <TagsList tags={tags} />
-          </ul>
-          <p>Notes: {notes}</p>
-        </div>
+      <p>{useFormatRemTime(remTime(Date.now(), dueDate))}</p>
+
+      <div className={`flex flex-col grow  rounded-br-3xl`}>
+        <h1>{title}</h1>
+        <ul>
+          <TagsList tags={tags} />
+        </ul>
+        <p>Notes: {notes}</p>
+      </div>
+      <div className=" flex gap-3">
+        <button type="button">
+          <Link to={`/tasks/${id}`}>Edit</Link>
+        </button>
+        <button
+          className={accentColors}
+          onClick={() => dispatch({ type: "remove_task", payload: id })}
+        >
+          Delete
+        </button>
+        <button
+          className={accentColors}
+          onClick={() =>
+            dispatch({
+              type: "edit_task",
+              payload: { ...task, isDone: !isDone },
+            })
+          }
+        >
+          {isDone ? "Completed" : "not done"}
+        </button>
       </div>
     </li>
   );
