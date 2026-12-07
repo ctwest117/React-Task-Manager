@@ -1,101 +1,150 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { Dark } from "../context/DarkContext";
 import { TagsList } from "./TagsList";
 
 export function SearchBar({ filters, setFilters }) {
   const [curTag, setCurTag] = useState("");
+  const { isDark } = useContext(Dark);
   const { query, tags, priority, sort } = filters;
+  const panelColors = isDark
+    ? "border-mist-blue/20 bg-graphite text-mist-blue [color-scheme:dark]"
+    : "border-graphite/15 bg-oat-cream text-graphite [color-scheme:light]";
+  const focusColor = isDark
+    ? "focus-visible:outline-coral-pink"
+    : "focus-visible:outline-graphite";
+  const controlColors = isDark
+    ? "border-mist-blue/35 bg-mist-blue/10 placeholder:text-mist-blue/75"
+    : "border-graphite/40 bg-white placeholder:text-graphite/70";
+  const buttonColors = isDark
+    ? "bg-coral-pink hover:bg-coral-pink-hover active:bg-coral-pink-pressed"
+    : "bg-tangerine hover:bg-tangerine-hover active:bg-tangerine-pressed";
+  const focusClass = `focus-visible:outline-2 focus-visible:outline-offset-2 ${focusColor}`;
+  const controlClass = `h-10 w-full min-w-0 rounded-lg border px-2 text-sm ${controlColors} ${focusClass}`;
+  const labelClass = "mb-1.5 block text-sm font-semibold";
   const handleChange = (val, key) => {
     setFilters({ ...filters, [key]: val });
   };
   return (
-    <div className="flex gap-3">
-      <input
-        type="text"
-        id="query"
-        placeholder="Task"
-        value={query}
-        onChange={(e) => handleChange(e.target.value, "query")}
-      />
-      <label htmlFor="priority">Priority</label>
-      <div id="priority">
-        <select
-          id="priority_num"
-          value={priority.num}
-          onChange={(e) =>
-            handleChange({ ...priority, num: e.target.value }, "priority")
-          }
-        >
-          <option value={0}>None</option>
-          <option value={1}>Very low</option>
-          <option value={2}>Low</option>
-          <option value={3}>Medium</option>
-          <option value={4}>High</option>
-          <option value={5}>Very high</option>
-        </select>
-        <select
-          value={priority.rel}
-          id="priority_rel"
-          onChange={(e) =>
-            handleChange({ ...priority, rel: e.target.value }, "priority")
-          }
-        >
-          <option value="greater"> and up</option>
-          <option value="less">and down</option>
-          <option value="equals"> exactly </option>
-        </select>
-      </div>
+    <div
+      className={`grid gap-4 rounded-xl border p-4 shadow-sm sm:grid-cols-2 xl:grid-cols-4 ${panelColors}`}
+    >
       <div>
+        <label htmlFor="query" className={labelClass}>
+          Search tasks
+        </label>
         <input
           type="text"
-          id="tags_input"
-          value={curTag}
-          onChange={(e) => setCurTag(e.target.value)}
-        />
-        <button
-          onClick={() => {
-            handleChange([...tags, curTag], "tags");
-            setCurTag("");
-          }}
-        >
-          add tag
-        </button>
-        <TagsList
-          tags={tags}
-          handleDel={(tag) =>
-            handleChange(
-              tags.filter((t) => t !== tag),
-              "tags",
-            )
-          }
+          id="query"
+          className={controlClass}
+          placeholder="Task title"
+          value={query}
+          onChange={(e) => handleChange(e.target.value, "query")}
         />
       </div>
-      <label htmlFor="sort">Sort by</label>
-      <div id="sort">
-        <select
-          id="sort_order"
-          value={sort.order}
-          onChange={(e) =>
-            handleChange({ ...sort, order: e.target.value }, "sort")
-          }
-        >
-          <option value="created">Date created</option>
-          <option value="due">Date due</option>
-          <option value="priority">Priority</option>
-        </select>
-        <select
-          id="sort_descending"
-          value={sort.descending}
-          onChange={(e) =>
-            handleChange(
-              { ...sort, descending: e.target.value === "true" },
-              "sort",
-            )
-          }
-        >
-          <option value={true}>Descending</option>
-          <option value={false}>Ascending</option>
-        </select>
+      <fieldset className="min-w-0">
+        <legend className={labelClass}>Priority</legend>
+        <div className="grid grid-cols-2 gap-2">
+          <select
+            id="priority_num"
+            aria-label="Priority level"
+            className={controlClass}
+            value={priority.num}
+            onChange={(e) =>
+              handleChange({ ...priority, num: e.target.value }, "priority")
+            }
+          >
+            <option value={0}>None</option>
+            <option value={1}>Very low</option>
+            <option value={2}>Low</option>
+            <option value={3}>Medium</option>
+            <option value={4}>High</option>
+            <option value={5}>Very high</option>
+          </select>
+          <select
+            value={priority.rel}
+            id="priority_rel"
+            aria-label="Priority comparison"
+            className={controlClass}
+            onChange={(e) =>
+              handleChange({ ...priority, rel: e.target.value }, "priority")
+            }
+          >
+            <option value="greater"> and up</option>
+            <option value="less">and down</option>
+            <option value="equals"> only </option>
+          </select>
+        </div>
+      </fieldset>
+      <div className="min-w-0">
+        <label htmlFor="tags_input" className={labelClass}>
+          Tags
+        </label>
+        <div className="flex gap-2">
+          <input
+            type="text"
+            id="tags_input"
+            className={controlClass}
+            value={curTag}
+            onChange={(e) => setCurTag(e.target.value)}
+          />
+          <button
+            type="button"
+            className={`h-10 shrink-0 cursor-pointer rounded-lg px-3 text-sm font-semibold text-graphite transition-colors ${focusClass} ${buttonColors}`}
+            onClick={() => {
+              handleChange([...tags, curTag], "tags");
+              setCurTag("");
+            }}
+          >
+            Add tag
+          </button>
+        </div>
+        {tags.length > 0 && (
+          <div className="mt-2 text-sm [&>ul]:flex-wrap [&_li]:min-w-0 [&_li]:max-w-full [&_li]:break-all">
+            <TagsList
+              tags={tags}
+              handleDel={(tag) =>
+                handleChange(
+                  tags.filter((t) => t !== tag),
+                  "tags",
+                )
+              }
+            />
+          </div>
+        )}
       </div>
+      <fieldset className="min-w-0">
+        <legend className={labelClass}>Sort by</legend>
+        <div className="grid grid-cols-2 gap-2">
+          <select
+            id="sort_order"
+            aria-label="Sort field"
+            className={controlClass}
+            value={sort.order}
+            onChange={(e) =>
+              handleChange({ ...sort, order: e.target.value }, "sort")
+            }
+          >
+            <option value="created">Date created</option>
+            <option value="due">Date due</option>
+            <option value="priority">Priority</option>
+          </select>
+          <select
+            id="sort_descending"
+            aria-label="Sort direction"
+            className={controlClass}
+            value={sort.descending}
+            onChange={(e) =>
+              handleChange(
+                { ...sort, descending: e.target.value === "true" },
+                "sort",
+              )
+            }
+          >
+            <option value={true}>Descending</option>
+            <option value={false}>Ascending</option>
+          </select>
+        </div>
+      </fieldset>
     </div>
   );
 }
