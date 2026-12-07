@@ -12,8 +12,10 @@ export function HomePage() {
 
   const dueSoon = tasks
     .filter((task) => {
-      const isDone = task.isDone ?? task.inDone;
-      return !isDone && task.dueDate && Number.isFinite(Date.parse(task.dueDate));
+      const isDone = task.isDone;
+      return (
+        !isDone && task.dueDate && Number.isFinite(Date.parse(task.dueDate))
+      );
     })
     .sort((a, b) => Date.parse(a.dueDate) - Date.parse(b.dueDate))
     .slice(0, 3);
@@ -48,7 +50,7 @@ export function HomePage() {
         </h2>
         {tasks.length === 0 ? (
           <p className="mt-2">
-            Your task board is empty. {" "}
+            Your task board is empty.{" "}
             <Link to="/tasks/new" className="underline underline-offset-4">
               Create your first task
             </Link>

@@ -52,6 +52,12 @@ export function TaskForm({ editedTask }) {
   });
   const { tasks, dispatch } = React.useContext(Tasks);
   const { isDark } = React.useContext(Dark);
+  const formColors = isDark
+    ? "border-mist-blue/20 bg-graphite text-mist-blue [color-scheme:dark]"
+    : "border-graphite/15 bg-oat-cream text-graphite";
+  const focusClass = `focus-visible:outline-2 focus-visible:outline-offset-2 ${isDark ? "focus-visible:outline-coral-pink" : "focus-visible:outline-graphite"}`;
+  const fieldClass = `min-w-0 rounded-lg border px-3 py-2 text-sm ${focusClass} ${isDark ? "border-mist-blue/35 bg-mist-blue/10 placeholder:text-mist-blue/75" : "border-graphite/40 bg-white placeholder:text-graphite/70"}`;
+  const buttonClass = `cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-graphite transition-colors ${focusClass} ${isDark ? "bg-coral-pink hover:bg-coral-pink-hover active:bg-coral-pink-pressed" : "bg-tangerine hover:bg-tangerine-hover active:bg-tangerine-pressed"}`;
   const handleChange = (key, value) => {
     setNewTask((prev) => ({ ...prev, [key]: value }));
   };
@@ -72,47 +78,39 @@ export function TaskForm({ editedTask }) {
         tags: [...newTask.tags],
         id: editedTask ? editedTask.id : crypto.randomUUID(),
         createdDate: editedTask ? editedTask.createdDate : time(),
-        inDone: editedTask ? editedTask.isDone : newTask.isDone,
+        isDone: editedTask ? editedTask.isDone : newTask.isDone,
       },
     });
     navigate(-1);
   };
   window.time = time;
   return (
-    <div className="flex w-full">
+    <div className="flex w-full flex-col gap-6 sm:flex-row">
       <form
-        className="flex flex-col gap-3 text-slate-950 grow"
+        className={`flex min-w-0 grow flex-col gap-3 rounded-xl border p-4 ${formColors}`}
         onSubmit={handleSubmit}
       >
-        <h1 className={isDark ? "text-mist-blue" : "text-coffee-blue"}>
-          New Task
-        </h1>
-        <label
-          htmlFor="title"
-          className={isDark ? "text-mist-blue" : "text-coffee-blue"}
-        >
+        <h1 className="text-xl font-semibold">New Task</h1>
+        <label htmlFor="title" className="text-sm font-semibold">
           Task Name
         </label>
         <input
           value={newTask.title}
           id="title"
           placeholder="Buy groceries"
-          className="bg-slate-100 rounded py-1 px-2"
+          className={fieldClass}
           type="text"
           onChange={(e) => handleChange("title", e.target.value)}
           required
         />
-        <label
-          htmlFor="dueDateTime"
-          className={isDark ? "text-mist-blue" : "text-coffee-blue"}
-        >
+        <label htmlFor="dueDateTime" className="text-sm font-semibold">
           Due Date
         </label>
-        <div id="dueDateTime" className="w-full flex gap-1">
+        <div id="dueDateTime" className="grid gap-2 md:grid-cols-2">
           <input
             value={newTask.dueDate}
             id="dueDate"
-            className="bg-slate-100 rounded py-1 px-2 grow"
+            className={`w-full ${fieldClass}`}
             type="date"
             onChange={(e) => handleChange("dueDate", e.target.value)}
           />
@@ -120,21 +118,18 @@ export function TaskForm({ editedTask }) {
             value={newTask.dueTime}
             id="dueTime"
             type="time"
-            className="bg-slate-100 rounded py-1 px-2 grow"
+            className={`w-full ${fieldClass}`}
             onChange={(e) => handleChange("dueTime", e.target.value)}
           />
         </div>
-        <label
-          htmlFor="priority"
-          className={isDark ? "text-mist-blue" : "text-coffee-blue"}
-        >
+        <label htmlFor="priority" className="text-sm font-semibold">
           Priority: <span>{priorityLevel(newTask.priority)}</span>
         </label>
         <input
           value={newTask.priority}
           id="priority"
           placeholder="High, medium, or low"
-          className=" bg-slate-100 rounded py-1 px-2"
+          className={`w-full rounded ${focusClass} ${isDark ? "accent-coral-pink" : "accent-tangerine"}`}
           type="range"
           min={1}
           max={5}
@@ -142,10 +137,7 @@ export function TaskForm({ editedTask }) {
           onChange={(e) => handleChange("priority", e.target.value)}
           required
         />
-        <label
-          htmlFor="tag"
-          className={isDark ? "text-mist-blue" : "text-coffee-blue"}
-        >
+        <label htmlFor="tag" className="text-sm font-semibold">
           Tags
         </label>
         <div className="flex gap-2">
@@ -153,13 +145,13 @@ export function TaskForm({ editedTask }) {
             value={newTask.tag}
             id="tag"
             placeholder="errands, home"
-            className="bg-slate-100 rounded py-1 px-2"
+            className={`flex-1 ${fieldClass}`}
             type="text"
             onChange={(e) => handleChange("tag", e.target.value)}
           />
           <button
             type="button"
-            className={`rounded p-1 text-graphite priority-slider ${isDark ? "bg-coral-pink" : "bg-tangerine"}`}
+            className={`shrink-0 ${buttonClass}`}
             onClick={() => {
               if (newTask.tags.some((t) => t === newTask.tag) || !newTask.tag)
                 return;
@@ -167,25 +159,24 @@ export function TaskForm({ editedTask }) {
               handleChange("tag", "");
             }}
           >
-            add tag+
+            Add tag
           </button>
         </div>
         <TagsList tags={newTask.tags} handleDel={handleDel} />
-        <label
-          htmlFor="notes"
-          className={isDark ? "text-mist-blue" : "text-coffee-blue"}
-        >
+        <label htmlFor="notes" className="text-sm font-semibold">
           Notes (Not Required)
         </label>
         <input
           value={newTask.notes}
           id="notes"
           placeholder="Pick up milk and eggs"
-          className="bg-slate-100 rounded py-1 px-2"
+          className={fieldClass}
           type="text"
           onChange={(e) => handleChange("notes", e.target.value)}
         />
-        <button type="submit">Submit</button>
+        <button type="submit" className={`self-start ${buttonClass}`}>
+          Submit
+        </button>
       </form>
       <div
         className="flex flex-col justify-center items-center gap-5 grow"

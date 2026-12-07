@@ -112,6 +112,20 @@ export function SearchBar({ filters, setFilters }) {
           </div>
         )}
       </div>
+      <div className="min-w-0">
+        <label htmlFor="completed" className={labelClass}>
+          Completion
+        </label>
+        <select
+          id="completed"
+          className={controlClass}
+          onChange={(e) => handleChange(e.target.value, "completed")}
+        >
+          <option value="">All</option>
+          <option value="completed">Completed only</option>
+          <option value="uncomplete">Uncomplete only</option>
+        </select>
+      </div>
       <fieldset className="min-w-0">
         <legend className={labelClass}>Sort by</legend>
         <div className="grid grid-cols-2 gap-2">

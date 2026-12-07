@@ -36,8 +36,12 @@ const remTime = (startLine, finishLine) =>
 export function TaskCard({ task, ex }) {
   const { isDark } = useContext(Dark);
   const { dispatch } = useContext(Tasks);
-  const background = isDark ? "bg-graphite" : "bg-oat-cream";
-  const accentColors = `${isDark ? "bg-coral-pink" : "bg-tangerine"} text-graphite`;
+  const actionClass =
+    "inline-flex items-center cursor-pointer px-2 py-1 text-sm font-bold leading-tight text-graphite focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-graphite";
+  const neutralActionClass = `${actionClass} underline hover:text-blue-800`;
+  const accentColors = isDark
+    ? "bg-coral-pink hover:bg-coral-pink-hover"
+    : "bg-tangerine hover:bg-tangerine-hover";
   const { id, title, priority, dueDate, createdDate, tags, notes, isDone } =
     task;
 
@@ -45,34 +49,53 @@ export function TaskCard({ task, ex }) {
     <li
       style={{ "--tilt": taskTilt(id) }}
       onAnimationStart={() => console.log("test")}
-      className={`font-caveat aspect-square max-w-fit flex flex-col gap-2  p-3 text-black cursor-pointer rotate-(--tilt) hover:rotate-0 transition-transform hover:scale-110 relative shadow shadow-black
-      before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:bg-linear-to-b before:to-white/20 before:from-black/20  ${tagColor(Number(priority))}`}
+      className={`font-caveat aspect-square flex flex-col gap-2 justify-between p-3 text-black cursor-pointer rotate-(--tilt) hover:rotate-0 transition-transform hover:scale-110 relative before:shadow before:shadow-black
+      before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:bg-linear-to-b before:to-white/20 before:from-black/20  ${isDone ? "bg-amber-100" : tagColor(Number(priority))}`}
     >
-      <div className=" flex gap-1">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm leading-tight">
         <p>Created: {new Date(createdDate).toLocaleDateString()}</p>
         <p>Due: {new Date(dueDate).toLocaleDateString()}</p>
       </div>
-      <p>{useFormatRemTime(remTime(Date.now(), dueDate))}</p>
+      <p className="text-sm font-semibold">
+        {isDone ? "Completed" : useFormatRemTime(remTime(Date.now(), dueDate))}
+      </p>
 
-      <div className={`flex flex-col grow  rounded-br-3xl`}>
-        <h1>{title}</h1>
-        <ul>
-          <TagsList tags={tags} />
-        </ul>
-        <p>Notes: {notes}</p>
+      <div className="flex min-w-0 grow flex-col gap-2">
+        <h1
+          className={`text-2xl leading-tight font-bold wrap-anywhere ${isDone ? "line-through" : "underline"}`}
+        >
+          {title}
+        </h1>
+        <div className="flex text-sm [&>ul]:flex-wrap [&_li]:wrap-anywhere [&_li]:max-w-full">
+          <ul className={`flex gap-2 `}>
+            <li>Tags:</li>
+            {tags.map((t) => (
+              <li key={t} className={`underline p-1 ${accentColors}`}>
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="wrap-anywhere">Notes: {notes}</p>
       </div>
-      <div className=" flex gap-3">
-        <button type="button">
-          {ex ? <div>Edit</div> : <Link to={`/tasks/${id}`}>Edit</Link>}
-        </button>
+      <div className="flex flex-wrap justify-end gap-2">
+        {ex ? (
+          <button type="button" className={neutralActionClass}>
+            Edit
+          </button>
+        ) : (
+          <Link to={`/tasks/${id}`} className={neutralActionClass}>
+            Edit
+          </Link>
+        )}
         <button
-          className={accentColors}
+          className={`${actionClass} ${accentColors}`}
           onClick={() => dispatch({ type: "remove_task", payload: id })}
         >
           Delete
         </button>
         <button
-          className={accentColors}
+          className={neutralActionClass}
           onClick={() =>
             dispatch({
               type: "edit_task",
@@ -80,7 +103,7 @@ export function TaskCard({ task, ex }) {
             })
           }
         >
-          {isDone ? "Completed" : "not done"}
+          {isDone ? "Reopen" : "Complete"}
         </button>
       </div>
     </li>
