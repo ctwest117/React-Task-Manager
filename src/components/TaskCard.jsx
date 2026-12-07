@@ -33,7 +33,7 @@ function taskTilt(id) {
 const remTime = (startLine, finishLine) =>
   new Date(finishLine).getTime() - new Date(startLine).getTime();
 
-export function TaskCard({ task }) {
+export function TaskCard({ task, ex }) {
   const { isDark } = useContext(Dark);
   const { dispatch } = useContext(Tasks);
   const background = isDark ? "bg-graphite" : "bg-oat-cream";
@@ -45,7 +45,7 @@ export function TaskCard({ task }) {
     <li
       style={{ "--tilt": taskTilt(id) }}
       onAnimationStart={() => console.log("test")}
-      className={` aspect-square max-w-fit flex flex-col gap-2  p-3 text-black cursor-pointer rotate-(--tilt) hover:rotate-0 transition-transform hover:scale-110 relative shadow shadow-black
+      className={`font-caveat aspect-square max-w-fit flex flex-col gap-2  p-3 text-black cursor-pointer rotate-(--tilt) hover:rotate-0 transition-transform hover:scale-110 relative shadow shadow-black
       before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:content-[''] before:bg-linear-to-b before:to-white/20 before:from-black/20  ${tagColor(Number(priority))}`}
     >
       <div className=" flex gap-1">
@@ -63,7 +63,7 @@ export function TaskCard({ task }) {
       </div>
       <div className=" flex gap-3">
         <button type="button">
-          <Link to={`/tasks/${id}`}>Edit</Link>
+          {ex ? <div>Edit</div> : <Link to={`/tasks/${id}`}>Edit</Link>}
         </button>
         <button
           className={accentColors}
