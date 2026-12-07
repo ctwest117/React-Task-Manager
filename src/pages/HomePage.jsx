@@ -18,7 +18,15 @@ export function HomePage() {
       );
     })
     .sort((a, b) => Date.parse(a.dueDate) - Date.parse(b.dueDate))
-    .slice(0, 3);
+    .slice(0, 4);
+
+  const topPriority = tasks
+    .filter((t) => !t.isDone)
+    .sort((a, b) => {
+      const res = Number(b.priority) - Number(a.priority);
+      return res !== 0 ? res : Date.parse(a.dueDate) - Date.parse(b.dueDate);
+    })
+    .slice(0, 4);
 
   const accent = isDark
     ? "bg-coral-pink hover:bg-coral-pink-hover active:bg-coral-pink-pressed"
@@ -60,6 +68,24 @@ export function HomePage() {
           <p className="mt-2">No incomplete tasks have a due date.</p>
         ) : (
           <TaskList tasks={dueSoon} />
+        )}
+      </section>
+      <section aria-labelledby="top-priority" className="mt-8">
+        <h2 id="top-priority" className="font-caveat text-3xl font-bold">
+          Top priority
+        </h2>
+        {tasks.length === 0 ? (
+          <p className="mt-2">
+            Your task board is empty.{" "}
+            <Link to="/tasks/new" className="underline underline-offset-4">
+              Create your first task
+            </Link>
+            .
+          </p>
+        ) : topPriority.length === 0 ? (
+          <p className="mt-2">No incomplete tasks have a due date.</p>
+        ) : (
+          <TaskList tasks={topPriority} />
         )}
       </section>
     </div>
