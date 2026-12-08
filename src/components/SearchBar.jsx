@@ -16,19 +16,19 @@ export function SearchBar({ filters, setFilters }) {
     ? "border-mist-blue/35 bg-mist-blue/10 placeholder:text-mist-blue/75"
     : "border-graphite/40 bg-white placeholder:text-graphite/70";
   const buttonColors = isDark
-    ? "bg-coral-pink hover:bg-coral-pink-hover active:bg-coral-pink-pressed"
-    : "bg-tangerine hover:bg-tangerine-hover active:bg-tangerine-pressed";
+    ? "border-mist-blue/35 hover:bg-mist-blue/10 active:bg-mist-blue/15"
+    : "border-graphite/40 hover:bg-graphite/5 active:bg-graphite/10";
   const focusClass = `focus-visible:outline-2 focus-visible:outline-offset-2 ${focusColor}`;
   const controlClass = `h-10 w-full min-w-0 rounded-lg border px-2 text-sm ${controlColors} ${focusClass}`;
-  const labelClass = "mb-1.5 block text-sm font-semibold";
+  const labelClass = "mb-2 block text-sm font-semibold";
   const handleChange = (val, key) => {
     setFilters({ ...filters, [key]: val });
   };
   return (
     <div
-      className={`grid gap-4 rounded-xl border p-4 shadow-sm sm:grid-cols-2 xl:grid-cols-4 ${panelColors}`}
+      className={`grid items-start gap-4 rounded-xl border p-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.1fr)_minmax(12rem,1.2fr)_minmax(0,1fr)_minmax(7rem,0.7fr)_minmax(14rem,1.4fr)] ${panelColors}`}
     >
-      <div>
+      <div className="min-w-0 sm:col-span-2 xl:col-span-1">
         <label htmlFor="query" className={labelClass}>
           Search tasks
         </label>
@@ -43,7 +43,7 @@ export function SearchBar({ filters, setFilters }) {
       </div>
       <fieldset className="min-w-0">
         <legend className={labelClass}>Priority</legend>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-2">
           <select
             id="priority_num"
             aria-label="Priority level"
@@ -69,9 +69,9 @@ export function SearchBar({ filters, setFilters }) {
               handleChange({ ...priority, rel: e.target.value }, "priority")
             }
           >
-            <option value="greater"> and up</option>
+            <option value="greater">and up</option>
             <option value="less">and down</option>
-            <option value="equals"> only </option>
+            <option value="equals">only</option>
           </select>
         </div>
       </fieldset>
@@ -89,7 +89,7 @@ export function SearchBar({ filters, setFilters }) {
           />
           <button
             type="button"
-            className={`h-10 shrink-0 cursor-pointer rounded-lg px-3 text-sm font-semibold text-graphite transition-colors ${focusClass} ${buttonColors}`}
+            className={`h-10 shrink-0 cursor-pointer rounded-lg border px-3 text-sm font-semibold transition-colors ${focusClass} ${buttonColors}`}
             onClick={() => {
               handleChange([...tags, curTag], "tags");
               setCurTag("");
@@ -122,8 +122,8 @@ export function SearchBar({ filters, setFilters }) {
           onChange={(e) => handleChange(e.target.value, "completed")}
         >
           <option value="">All</option>
-          <option value="completed">Completed only</option>
-          <option value="uncomplete">Uncomplete only</option>
+          <option value="completed">Completed</option>
+          <option value="uncomplete">Incomplete</option>
         </select>
       </div>
       <fieldset className="min-w-0">
