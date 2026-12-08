@@ -80,21 +80,23 @@ export function TaskCard({ task, ex }) {
       </div>
       <div className="flex flex-wrap justify-end gap-2">
         {ex ? (
-          <button type="button" className={neutralActionClass}>
+          <button id="edit" type="button" className={neutralActionClass}>
             Edit
           </button>
         ) : (
-          <Link to={`/tasks/${id}`} className={neutralActionClass}>
+          <Link id="edit" to={`/tasks/${id}`} className={neutralActionClass}>
             Edit
           </Link>
         )}
         <button
+          id="delete_button"
           className={`${actionClass} ${accentColors}`}
           onClick={() => dispatch({ type: "remove_task", payload: id })}
         >
           Delete
         </button>
         <button
+          id="complete_button"
           className={neutralActionClass}
           onClick={() =>
             dispatch({

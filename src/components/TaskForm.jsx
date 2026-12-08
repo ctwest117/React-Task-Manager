@@ -102,10 +102,15 @@ export function TaskForm({ editedTask }) {
           <h1 className="font-caveat text-4xl leading-none font-semibold">
             {editedTask ? "Edit task" : "New task"}
           </h1>
-          <div aria-hidden="true" className={`mt-3 h-1 w-12 rounded-full ${ruleColor}`} />
+          <div
+            aria-hidden="true"
+            className={`mt-3 h-1 w-12 rounded-full ${ruleColor}`}
+          />
         </header>
         <div className="grid gap-2">
-          <label htmlFor="title" className={labelClass}>Task name</label>
+          <label htmlFor="title" className={labelClass}>
+            Task name
+          </label>
           <input
             value={newTask.title}
             id="title"
@@ -118,7 +123,9 @@ export function TaskForm({ editedTask }) {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="grid min-w-0 gap-2">
-            <label htmlFor="dueDate" className={labelClass}>Due date</label>
+            <label htmlFor="dueDate" className={labelClass}>
+              Due date
+            </label>
             <input
               value={newTask.dueDate}
               id="dueDate"
@@ -128,7 +135,9 @@ export function TaskForm({ editedTask }) {
             />
           </div>
           <div className="grid min-w-0 gap-2">
-            <label htmlFor="dueTime" className={labelClass}>Due time (optional)</label>
+            <label htmlFor="dueTime" className={labelClass}>
+              Due time (optional)
+            </label>
             <input
               value={newTask.dueTime}
               id="dueTime"
@@ -139,9 +148,15 @@ export function TaskForm({ editedTask }) {
           </div>
         </div>
         <div className="grid gap-2">
-          <label htmlFor="priority" className="flex items-baseline justify-between gap-2 text-sm font-semibold">
-            Priority <span className="font-normal">{priorityLevel(String(newTask.priority))}</span>
+          <label
+            htmlFor="priority"
+            className="flex items-baseline justify-between gap-2 text-sm font-semibold"
+          >
+            Priority
           </label>
+          <span className="font-normal">
+            {priorityLevel(String(newTask.priority))}
+          </span>
           <input
             value={newTask.priority}
             id="priority"
@@ -199,7 +214,10 @@ export function TaskForm({ editedTask }) {
             onChange={(e) => handleChange("notes", e.target.value)}
           />
         </div>
-        <button type="submit" className={`justify-self-start text-graphite ${buttonClass} ${saveColors}`}>
+        <button
+          type="submit"
+          className={`justify-self-start text-graphite ${buttonClass} ${saveColors}`}
+        >
           {editedTask ? "Save changes" : "Create task"}
         </button>
       </form>
