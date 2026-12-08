@@ -132,6 +132,7 @@ export function TaskForm({ editedTask }) {
               className={`w-full ${fieldClass}`}
               type="date"
               onChange={(e) => handleChange("dueDate", e.target.value)}
+              required
             />
           </div>
           <div className="grid min-w-0 gap-2">
